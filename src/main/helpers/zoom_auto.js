@@ -154,7 +154,10 @@ function init(store) {
 
   // Le zoom Chromium est memorise par origine : une navigation vers un autre
   // hote (redirection du gateway) repart du zoom par defaut.
+  const guestsSuivis = new WeakSet();
   const brancherGuest = (_e, guest) => {
+    if (!guest || guestsSuivis.has(guest)) return;
+    guestsSuivis.add(guest);
     guest.on("dom-ready", surNavigation);
     guest.on("did-navigate", surNavigation);
     surNavigation();
@@ -163,6 +166,8 @@ function init(store) {
   win.on("resize", surRedimension);
   win.on("moved", surRedimension);
   win.webContents.on("did-attach-webview", brancherGuest);
+  // Le webview peut deja etre monte (renderer plus rapide que `finish`).
+  brancherGuest(null, getWebviewWebContents(win.webContents));
   win.webContents.on("did-finish-load", surNavigation);
   screen.on("display-metrics-changed", surEcran);
 

@@ -165,6 +165,21 @@ describe("init", () => {
     expect(guest.zoom).toBe(0.937);
   });
 
+  it("suit aussi les navigations d'un webview deja monte avant init", () => {
+    const win = fausseFenetre(1280, 738);
+    const guest = fauxWebContents("webview");
+    guest.hostWebContents = win.webContents;
+    webContents.getAllWebContents.mockReturnValue([win.webContents, guest]);
+    init({ conf: { zoom: { auto: true } }, windows: { container: { current: win } } });
+    expect(guest.zoom).toBe(0.937);
+
+    guest.zoom = 1;
+    guest.emit("did-navigate");
+    jest.advanceTimersByTime(300);
+    expect(guest.zoom).toBe(0.937);
+    expect(guest.listenerCount("did-navigate")).toBe(1);
+  });
+
   it("suit un changement d'echelle Windows et se desabonne a la fermeture", () => {
     const win = fausseFenetre(1280, 738);
     webContents.getAllWebContents.mockReturnValue([win.webContents]);
