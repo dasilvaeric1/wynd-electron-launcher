@@ -274,6 +274,14 @@ module.exports = function generataInitCallback(store) {
 				}
 				!!store.windows.loader.current && store.windows.loader.current.isVisible() && store.windows.loader.current.hide()
 
+				// Zoom auto : apres maximize/fullscreen, pour mesurer la taille
+				// definitive. Ne bloque jamais l'encaissement.
+				try {
+					require('./helpers/zoom_auto').init(store)
+				} catch (err) {
+					log.error(`[ZOOM] initialisation KO: ${err.message}`)
+				}
+
 				// Ecran client : ouvert APRES la caisse, pour que le POS garde le
 				// focus. `init` s'abonne aussi au branchement d'ecrans — sans ca
 				// un ecran client branche apres le demarrage n'etait jamais vu.

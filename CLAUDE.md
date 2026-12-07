@@ -158,6 +158,26 @@ tags, c'est le canal que le control-center consomme).
     origine de `url=`), `hardware_serial=` pour **forcer** le serial.
   - Incompatible avec `[wpt] enable=1` sur le même port : refus au démarrage.
 
+- Section `[zoom]` — `factor` (défaut 0.99) et `level`, appliqués par le
+  renderer. **`auto=1`** (off par défaut) : le main calcule le zoom pour que le
+  POS voie toujours une taille qu'il supporte (`helpers/zoom_auto.js`).
+  - Le POS choisit sa mise en page sur la **seule largeur** (seuils du thème
+    1024/1280/1366/1920), chaque tranche suppose une hauteur : 768 / **1024** /
+    768 / 1080. Un 13" 1920x1200 à 150 %, fenêtre maximisée avec barre de
+    titre = page ~1280x738 → tranche « 1280x1024 » → le pavé de paiement
+    déborde, `00` invisible (CHRON-1933). Avec `auto` : zoom 0.937, page
+    1366x787.
+  - `factor` devient un **plafond**, `auto_min` (défaut 0.67) un plancher. Une
+    taille déjà supportée n'est jamais touchée.
+  - Appliqué au container **et** au guest webview, recalculé sur `resize`,
+    `moved`, `display-metrics-changed` et chaque navigation du guest : le zoom
+    Chromium est mémorisé **par origine**, une redirection vers un autre hôte
+    repart du zoom par défaut. Vérifié dans un vrai Electron (page du webview
+    à 1366x787, media query 1366-1919 active, tenue après changement
+    d'origine).
+  - En `auto`, le renderer **n'applique plus** `level`/`factor` (sinon il
+    écraserait le main selon l'ordre d'arrivée des messages).
+
 - Section `[log]` (niveaux `main`/`renderer`/`app` = `info|debug|error|warn`) +
   capture des logs JS du SCO/POS (voir « Logs & capture SCO » plus bas) :
   - `persist_app=1` — écrit les logs SCO dans `logs/app/` (interrupteur maître fichier).

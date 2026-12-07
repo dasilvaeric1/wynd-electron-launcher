@@ -199,6 +199,23 @@ describe("Validation config", () => {
 		done()
 	})
 
+	describe("Validation config zoom", () => {
+		// Valeurs telles que les lit le parseur ini : des chaines.
+		test("zoom_1: auto et auto_min venus de config.ini sont convertis", () => {
+			config = { url: 'http://localhost:3000', zoom: { level: '1', factor: '0.99', auto: '1', auto_min: '0.8' } }
+			const [valid, errors] = cv.validate(config)
+			expect(errors).toBeNull()
+			expect(valid).toEqual(true)
+			expect(config.zoom).toEqual({ level: 1, factor: 0.99, auto: true, auto_min: 0.8 })
+		})
+
+		test("zoom_2: auto_min hors bornes refuse", () => {
+			config = { url: 'http://localhost:3000', zoom: { auto: 'true', auto_min: '0.1' } }
+			const [valid] = cv.validate(config)
+			expect(valid).toEqual(false)
+		})
+	})
+
 	describe("Validation config url", () => {
 
 		test("2_1: local url", (done) => {

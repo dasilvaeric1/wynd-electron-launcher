@@ -649,6 +649,22 @@ const schema = {
         factor: {
           type: ["number", "null"],
         },
+        // Zoom calcule par le launcher pour que le POS voie toujours une
+        // taille d'ecran qu'il supporte (cf helpers/zoom_auto.js). `factor`
+        // devient alors un plafond.
+        auto: {
+          allOf: [
+            {
+              coerce_boolean: true,
+            },
+          ],
+        },
+        // Zoom minimal du mode auto : en dessous, le texte devient illisible.
+        auto_min: {
+          type: ["number", "null"],
+          minimum: 0.25,
+          maximum: 1,
+        },
       },
       additionalProperties: false,
     },

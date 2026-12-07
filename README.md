@@ -530,7 +530,19 @@ before anyone knows it is needed.
   * required: false
   * value: integer
   * default: 0.99
-  * description: if set, it will set the zoom level factor of the browser (for issue: zoom  is saved by the browser)
+  * description: if set, it will set the zoom level factor of the browser (for issue: zoom  is saved by the browser). With `auto`, it is the maximum zoom.
+
+* auto
+  * required: false
+  * value: 0/1, false/true
+  * default: false
+  * description: the launcher lowers the zoom just enough for the POS to see a screen size it supports. The POS picks its layout from the page width only, and each width band assumes a minimum height: 1024-1279 → 768, 1280-1365 → 1024, 1366-1919 → 768, 1920+ → 1080. Example: a 13" 1920x1200 laptop at 150 %, maximized window with title bar, gives a 1280x738 page; the POS lays it out as 1280x1024 and the payment keypad overflows. With `auto=1` the zoom becomes 0.937 and the POS sees 1366x787. A supported size is never changed. Recomputed on resize, display/scaling change and navigation. Log line: `[ZOOM] AUTO <w>x<h> -> <zoom> (page <w>x<h>)`.
+
+* auto_min
+  * required: false
+  * value: number between 0.25 and 1
+  * default: 0.67
+  * description: lowest zoom `auto` may use. When no supported size is reachable above it, the zoom stays at `factor` and a warning is logged.
 
 #### [report]
 

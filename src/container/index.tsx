@@ -178,7 +178,9 @@ window.electronAPI.on("conf", (conf: any) => {
     }
   }
 
-  if (conf.zoom) {
+  // En `auto`, le main fixe le zoom (helpers/zoom_auto.js) : l'appliquer ici
+  // aussi le ferait osciller au gre de l'ordre d'arrivee des messages.
+  if (conf.zoom && !conf.zoom.auto) {
     if (conf.zoom.level) {
       window.electronAPI.setZoomLevel?.(conf.zoom.level);
     }

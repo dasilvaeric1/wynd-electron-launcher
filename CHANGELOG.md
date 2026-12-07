@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [2.12.X]
 
+### [Unreleased]
+
+- **feat(zoom): zoom automatique, `[zoom] auto=1`.** Le launcher baisse le
+  zoom juste assez pour que le POS voie une taille d'ecran qu'il supporte. Cas
+  d'origine (CHRON-1933) : 13" 1920x1200 a 150 %, fenetre maximisee → page
+  1280x738, mise en page « 1280x1024 », rangee `0 / 00 / .` du paiement hors
+  ecran. Avec `auto` : zoom 0.937, page 1366x787. `factor` devient un plafond,
+  `auto_min` (defaut 0.67) un plancher ; une taille supportee n'est jamais
+  touchee. Desactive par defaut.
+
 ### [2.12.0]
 
 - **feat(wpt): le launcher emule le plugin `System` de WyndPOSTools.** Pour
