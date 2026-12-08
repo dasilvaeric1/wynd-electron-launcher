@@ -61,7 +61,7 @@ quality:
   image: node:24
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   cache:
     key: pnpm-store
     paths:
@@ -112,7 +112,7 @@ sonar:
     entrypoint: [""]
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   needs:
     - job: quality
       artifacts: true
@@ -152,7 +152,7 @@ security:deps:
   image: node:24
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   before_script:
     - corepack enable
   script:
@@ -192,7 +192,7 @@ security:secrets:
     entrypoint: [""]
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   script:
     - gitleaks detect --no-git --source . --config .gitleaks.toml --redact --verbose --exit-code 1
 
@@ -215,7 +215,7 @@ security:electron:
   image: node:24
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   allow_failure: true
   script:
     - ELECTRON_VERSION=$(node -p "(require('./package.json').devDependencies.electron || '').replace(/[^0-9.]/g, '')")
@@ -242,7 +242,7 @@ dist:
   # Un nouveau push sur la meme branche annule le pipeline precedent.
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   cache:
     key: pnpm-store
     paths:
@@ -276,7 +276,7 @@ build:linux:
   image: node:24
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   needs:
     - dist
   rules:
@@ -309,7 +309,7 @@ build:win:
   image: electronuserland/builder:wine
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   needs:
     - dist
   variables:
@@ -383,7 +383,7 @@ smoke:linux:
   image: node:24
   interruptible: true
   tags:
-    - docker
+    - ci-docker
   needs:
     - job: build:linux
       artifacts: true
@@ -415,7 +415,7 @@ deploy:nexus:
   stage: deploy
   image: alpine:latest
   tags:
-    - docker
+    - ci-docker
   needs:
     - job: build:win
       artifacts: true
@@ -454,7 +454,7 @@ deploy:nexus:linux:
   stage: deploy
   image: alpine:latest
   tags:
-    - docker
+    - ci-docker
   needs:
     - job: build:linux
       artifacts: true
